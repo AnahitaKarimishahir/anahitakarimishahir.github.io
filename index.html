@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anahita Karimishahir</title>
-<meta name="claude:search" content="A personal research portfolio for an undergraduate physics student. The first screen pairs a poster-style photo and introduction with an oscilloscope showing a live coil signal, and its cable leads down to a lab bench where four detailed working 3D models introduce the projects while the page scrolls; below are a short bio, a data story, project cards, posters, coursework and contact. White page with copper accents; an interactive academic portfolio or personal website.">
+<meta name="claude:search" content="A personal research portfolio for an undergraduate physics student. The first screen sets the student's first name in huge copper italics behind a cut-out photo, with a short introduction and links; the first scroll brings in an oscilloscope showing a live coil signal, whose cable leads down to a lab bench where four detailed working 3D models introduce the projects while the page scrolls; below are a short bio, a data story, project cards, posters, coursework and contact. White page with copper accents; an interactive academic portfolio or personal website.">
 <meta name="description" content="Physics student at St. Lawrence University who builds experiments, models them in Python, and is heading toward mechanical engineering.">
-<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-name.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="3d/scene.css"><link rel="stylesheet" href="home.css">
 </head>
 <body>
+<a class="skip" href="#research">Skip to research</a>
 
 <header id="top"><div class="in">
  <b>Anahita Karimishahir</b>
@@ -19,7 +20,14 @@
 
 
 <main>
-<div class="ride" id="hello">
+<section class="hero" id="hello" aria-label="Introduction">
+ <div class="word" aria-hidden="true">Anahita</div>
+ <img class="cut" src="img/anahita-cutout.webp" alt="Anahita Karimishahir, smiling, in glasses and a black sleeveless top" width="912" height="1200" fetchpriority="high">
+ <div class="who"><h1>Anahita Karimishahir</h1><p>I’m a physics student at St. Lawrence University, class of 2028. I build experiments, model them in Python, and look for the place where the two disagree.</p></div>
+ <div class="acts"><a class="btn main" href="#research">See my research</a><a class="btn" href="docs/cv.pdf">CV</a><a class="btn" href="mailto:akari24@stlawu.edu">Email</a><a class="btn" href="https://www.linkedin.com/in/a-karimishahir">LinkedIn</a></div>
+</section>
+
+<div class="ride" id="ride">
  <div class="stage" id="stage">
   <canvas id="gl" role="img" aria-label="An oscilloscope shows the voltage pulses of a coil, and its copper cable leads to a lab bench with four small working experiments"></canvas>
   <a class="tag" href="projects/goldilocks.html" tabindex="-1" aria-hidden="true">Goldilocks Coil</a>
@@ -27,21 +35,12 @@
   <a class="tag" href="projects/torque.html" tabindex="-1" aria-hidden="true">Torque</a>
   <a class="tag" href="projects/gelatin.html" tabindex="-1" aria-hidden="true">Gelatin</a>
   <p class="rail" id="rail" aria-hidden="true">Drag to look around</p>
-  <div class="scrollcue" id="cue" aria-hidden="true">Scroll<i></i></div>
  </div>
  <div class="beats">
-  <section class="beat"><div class="card3 poster"><div>
-   <p class="credit">Physics at St. Lawrence University</p>
-   <img src="img/portrait-wide.jpg" alt="Anahita Karimishahir, smiling, outdoors on a snowy campus" width="900" height="600" fetchpriority="high">
-   <h1>Anahita</h1>
-   <p>I build experiments, model them in Python, and look for the place where the two disagree.</p>
-   <p class="credit">Class of 2028</p>
-   <div class="links">
-    <a class="pill solid" href="#research">See my research</a>
-    <a class="pill" href="docs/cv.pdf">CV</a>
-    <a class="pill" href="mailto:akari24@stlawu.edu">Email</a>
-    <a class="pill" href="https://www.linkedin.com/in/a-karimishahir">LinkedIn</a>
-   </div>
+  <section class="beat"><div class="card3"><div>
+   <h2>What I study, and why</h2>
+   <p>My research so far covers electromagnetic induction, levitating graphite, torque sensing and light scattering in gels.</p>
+   <p>What inspires me is making something invisible easy to see. I began with a small wind turbine, built so that students could watch electricity being made.</p>
   </div></div></section>
   <section class="beat"><div class="card3"><div>
    <h2>Follow the wire</h2>
@@ -286,7 +285,7 @@
 {
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=id=>document.getElementById(id);
-const hdr=$('top'),cue=$('cue');
+const hdr=$('top');
 const clamp=v=>Math.max(0,Math.min(1,v));
 
 /* scroll story */
@@ -348,7 +347,7 @@ const tell=()=>{
 }
 
 let ticking=false;
-const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;hdr.classList.toggle('solid',scrollY>40);tell();cue.style.opacity=scrollY>80?0:1})};
+const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;hdr.classList.toggle('solid',scrollY>40);tell()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 tell();hdr.classList.toggle('solid',scrollY>40);
 }

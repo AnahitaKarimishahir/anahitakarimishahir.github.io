@@ -26,18 +26,8 @@ header nav a:hover,header nav a:focus-visible{opacity:1;color:var(--cu)}
 
 /* the scene itself is in 3d/home.js and 3d/openings.js */
 @media (min-width:761px) and (max-width:1100px){.stage::after{background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 90%,transparent) 32%,transparent 46%)}}
+.card3 h2{text-wrap:balance}
 .card3 .links{pointer-events:auto;margin-top:18px}
-/* the first card is set like a film poster: a credit line, one photo, a large title, small print */
-.poster{max-width:min(33vw,560px);text-align:center;padding-top:64px}
-.poster>div{container-type:inline-size}
-.poster img{width:100%;aspect-ratio:3/2;max-height:42vh;object-fit:cover;object-position:50% 30%}
-.poster h1{font-size:20.6cqi;line-height:.8;letter-spacing:-.01em;text-transform:uppercase;margin:.36em 0 .24em;white-space:nowrap}
-.poster p{font-size:17px;line-height:1.5;margin:0 auto 12px;max-width:25em;text-wrap:balance}
-.poster .credit{font:13px/1.4 "Courier Prime","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
-.poster .credit:first-child{margin-bottom:14px}
-.poster .links{justify-content:center;gap:10px;margin-top:16px}
-.poster .pill{padding:0 16px}
-@media(max-width:760px){.poster{max-width:none;padding-top:0}.poster img{max-height:19vh}.poster h1{font-size:17cqi}.poster p{font-size:15px;margin-bottom:8px}.poster .credit{font-size:11px;letter-spacing:.06em}.poster .pill{padding:0 13px;font-size:14px}.poster .links{margin-top:10px}}
 .about{padding-block:clamp(56px,7vw,96px)}
 .about p:not(.meta){font-family:Newsreader,Georgia,serif;font-size:clamp(22px,2.3vw,30px);line-height:1.4;max-width:34em;margin:0}
 .links{pointer-events:auto}
@@ -48,9 +38,6 @@ header nav a:hover,header nav a:focus-visible{opacity:1;color:var(--cu)}
 .pill:hover,.pill:focus-visible{border-color:var(--cu);color:var(--cu)}
 .pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pill.solid:hover,.pill.solid:focus-visible{background:var(--cu);border-color:var(--cu);color:var(--bg)}
-.scrollcue{position:absolute;left:max(6vw,20px);bottom:22px;transition:opacity .4s;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.scrollcue i{display:block;width:1px;height:38px;background:linear-gradient(var(--soft),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* scroll story */
 #story{height:340vh;position:relative;background:var(--alt)}
@@ -129,7 +116,6 @@ footer .links{margin-top:10px}
  details ul{columns:1}
 }
 @media (prefers-reduced-motion:reduce){
- .scrollcue i{animation:none}
  .step{transition:none}
 }
 @media (max-width:640px){
@@ -142,4 +128,33 @@ footer .links{margin-top:10px}
  #plot text{font-size:22px}
  #plot #axes text{font-size:20px}
 }
-@media (max-width:760px){.card3 .links{gap:8px;margin-block:4px 10px}.card3 .pill{padding:0 14px}.scrollcue{display:none}.works{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.card3 .links{gap:8px;margin-block:4px 10px}.card3 .pill{padding:0 14px}.works{grid-template-columns:minmax(0,1fr)}}
+
+/* first screen: the name in the italic of the scroll story, with her standing in front of it */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;padding:0;overflow:hidden;background:var(--alt)}
+.word{position:absolute;inset:clamp(104px,15.5vh,170px) 0 auto;text-align:center;font:italic 500 min(25.5vw,50vh)/.78 "Newsreader Name",Newsreader,Georgia,serif;letter-spacing:-.025em;color:var(--cu);white-space:nowrap}
+.cut{position:absolute;left:50%;bottom:0;height:68%;width:auto;max-width:none;translate:-50% 0}
+.who,.acts{position:absolute;bottom:clamp(40px,9vh,96px);width:min(25vw,380px)}
+.who{left:max(5vw,calc(50vw - 720px))}
+.acts{right:max(5vw,calc(50vw - 720px));display:grid;grid-template-columns:auto auto auto;gap:10px}
+.who h1{font-size:clamp(28px,2.5vw,40px);margin-bottom:.4em}
+.who p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;margin:0;text-wrap:pretty}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:2px 14px 0;border:1px solid color-mix(in srgb,var(--ink) 32%,transparent);border-radius:2px;color:var(--ink);font:500 19px/1 Newsreader,Georgia,serif;text-decoration:none;transition:color .2s,background-color .2s,border-color .2s,transform .16s}
+.btn.main{grid-column:1/-1;min-height:58px;font-size:22px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{border-color:var(--cu);color:var(--cu)}
+.btn.main:hover,.btn.main:focus-visible{background:var(--cu);color:var(--bg)}
+.btn:active{transform:scale(.98)}
+header:not(.solid){background:none}
+header:not(.solid) b{visibility:hidden}
+.skip{position:fixed;left:16px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px}.skip:focus{top:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.word{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}.cut{animation:rise 1.1s .12s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes rise{from{transform:translateY(7%);opacity:0}}
+@media(min-width:761px) and (max-width:1100px){.who,.acts{width:27vw}.acts{grid-template-columns:1fr 1fr}.acts .btn:last-child{grid-column:1/-1}.btn{font-size:17px;min-height:46px}.btn.main{font-size:19px;min-height:52px}.cut{height:min(70%,58vw)}}
+@media(max-width:760px){
+ .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:84px 20px 24px}
+ .word{position:static;font-size:28vw;margin-inline:-20px}
+ .cut{position:static;translate:none;align-self:center;height:44svh;margin-top:-9vw}
+ .who,.acts{position:relative;inset:auto;width:auto}
+ .who{margin:0 -20px;padding:20px 20px 18px;background:var(--bg)}.acts{flex:1;align-content:start;margin:0 -20px -24px;padding:0 20px 24px;background:var(--bg)}
+}

@@ -40,7 +40,10 @@ if (K) {
     }
   });
   const v = V(0, 0, 0);
+  /* the oscilloscope turns to face the reader as its screen scrolls in */
+  const settled = CAMS[0][0], ride = document.getElementById('ride');
   K.after = (P, W, H) => {
+    if (!still) CAMS[0][0] = settled - 62 * smooth(ride.getBoundingClientRect().top / H);
     tags.forEach((el, k) => { const on = P > 6.25; el.classList.toggle('on', on); if (!on) return; v.copy(spots[k]).project(K.camera); el.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px) translate(-50%,-50%)`; });
   };
 }
