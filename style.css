@@ -16,7 +16,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .in{max-width:1040px;margin:0 auto;padding-inline:max(5vw,20px)}
 
 /* top bar floats above the stack */
-header{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid var(--line)}
 header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
 header b{font-weight:600}
 header nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}

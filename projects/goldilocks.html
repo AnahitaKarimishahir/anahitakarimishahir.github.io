@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Goldilocks Coil · Anahita Karimishahir</title>
 <meta name="claude:search" content="A scroll-driven 3D story of a small wind-turbine generator. Scrolling assembles the base, rotor, magnet and coil, starts a fan, reveals magnetic field lines and swaps coil sizes while an oscilloscope shows the voltage; an interactive chart follows. Clean white page with copper accents; an interactive physics explainer.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../case.css"><link rel="stylesheet" href="../3d/scene.css">
 </head>
 <body>
@@ -146,9 +146,11 @@
 </div>
 </main>
 <script src="../3d/vendor/three.min.js"></script>
+<script src="../3d/speed.js"></script>
 <script src="../3d/goldilocks.js"></script>
 <script>
-{
+/* the coil-size chart is far down the page, so it waits until the browser is free */
+const explorer=()=>{
  const R=14, rs=[3.5,7,14,28,42], meas=[416,768,1000,860,688], first=[91.37,263.26,620.8,1085.77,1207.77];
  // simple profile with a reversed outer ring, in the spirit of my revised model
  const A=12, B=8, Bz=s=>(1-s*s/(A*A))*Math.exp(-s*s/(2*B*B));
@@ -212,7 +214,8 @@
  const tick=t=>{if(t0===null)t0=t;const ph=((t-t0)/3200)%1;const xm=-62+124*ph;mag.setAttribute('cx',xm);fld.setAttribute('cx',xm);requestAnimationFrame(tick)};
  if(still.matches){mag.setAttribute('cx',-10);fld.setAttribute('cx',-10)}else requestAnimationFrame(tick);
  update();
-}
+};
+window.requestIdleCallback?requestIdleCallback(explorer,{timeout:2500}):setTimeout(explorer,800);
 </script>
 </body>
 </html>

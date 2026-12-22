@@ -13,15 +13,14 @@ const seeded = s => () => { s = (s * 16807) % 2147483647; return s / 2147483647;
 const Kit = opt => {
   const stage = document.getElementById('stage'), canvas = document.getElementById('gl');
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) {
     const im = new Image(); im.src = opt.fallback[0]; im.alt = opt.fallback[1]; im.className = 'fallback'; canvas.replaceWith(im);
     return null;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = opt.flat ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 5, 8000);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 5, 8000), speed = Speed(renderer, scene, camera, stage);
 
   /* soft studio reflections */
   {
@@ -88,22 +87,25 @@ const Kit = opt => {
     return mesh(new THREE.BoxGeometry(w, h, d), [side, side, top, side, side, side], x, -h / 2, z);
   };
 
-  /* each part owns a solid group and a copper outline that shows where it will go */
+  /* each part owns a solid group and a copper outline that shows where it will go; the outline is only made if a page shows it */
   const ghosts = [];
   const part = (parent, from, build) => {
     const home = new THREE.Group(), solid = new THREE.Group(); home.add(solid); parent.add(home); build(solid);
     const line = new THREE.LineBasicMaterial({ transparent: true, opacity: 0 }), ghost = new THREE.Group(); ghosts.push(line);
-    scene.updateMatrixWorld(true); solid.updateMatrixWorld(true);
-    const inv = solid.matrixWorld.clone().invert();
-    solid.traverse(o => {
-      if (!o.isMesh || o.isInstancedMesh || o.userData.noGhost) return;
-      const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), line);
-      l.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); ghost.add(l);
-    });
-    home.add(ghost); ghost.visible = false;
+    home.add(ghost); ghost.visible = false; let drawn = false;
+    const outline = () => {
+      drawn = true; scene.updateMatrixWorld(true);
+      const inv = solid.matrixWorld.clone().invert();
+      solid.traverse(o => {
+        if (!o.isMesh || o.isInstancedMesh || o.userData.noGhost) return;
+        const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 35), line);
+        l.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); ghost.add(l);
+      });
+    };
     return {
       home, solid,
       set(t, g = 0) {
+        if (g && !drawn) outline();
         const k = 1 - Math.pow(1 - clamp(t), 3);
         solid.visible = t > .001;
         solid.position.set(from[0] * (1 - k), from[1] * (1 - k), from[2] * (1 - k)); solid.scale.setScalar(mix(.86, 1, k));
@@ -165,12 +167,12 @@ const Kit = opt => {
 
   const rail = document.getElementById('rail');
   const K = { THREE, scene, camera, renderer, stage, mat, std, glow, mesh, box, cyl, slab, block, tube, rod, plain, table, part, tint, halo, panel, key, floor, P: 0, tw: 0, ink: '', accent: '', shift: .15 };
-  let last = 0, moved = 0, update = () => { };
+  let last = 0, moved = 0, running = false, update = () => { };
 
   /* one frame: move P towards the scroll position, let the page update its parts, then place the camera */
   const frameAt = (now, target) => {
-    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-    K.P = still ? target : K.P + (target - K.P) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - K.P) < .0004) K.P = target;
+    const gap = Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, gap); last = now; if (!running) speed.fresh();
+    K.P = still ? target : K.P + (target - K.P) * (1 - Math.exp(-Math.min(.15, gap) * 7)); if (Math.abs(target - K.P) < .0004) K.P = target;
     const P = K.P; K.tw += dt;
     K.arrive = k => still ? (P >= k ? 1 : 0) : (P - (k - .15)) / .6;
     /* the camera moves between the middles of two beats; around a long beat it waits, so the beat plays out in one view */
@@ -199,10 +201,11 @@ const Kit = opt => {
     matchMedia('(prefers-color-scheme:dark)').addEventListener('change', theme);
     const mo = new MutationObserver(theme); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     let live = true, auto = true; K.P = moved = where();
-    const loop = now => { if (!live || !auto) return; frameAt(now, where()); requestAnimationFrame(loop); };
-    const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); } else live = v; });
-    io.observe(stage); requestAnimationFrame(loop);
-    window.coilScene = { frameAt, stop() { auto = false; } };   // lets a test step the clock
+    const loop = now => { if (!live || !auto || !running) return; speed.pace(now); frameAt(now, where()); requestAnimationFrame(loop); };
+    const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; if (!running) return; last = performance.now(); requestAnimationFrame(loop); } else live = v; });
+    io.observe(stage);
+    speed.warm().then(() => { if (!auto) return; running = true; last = performance.now(); requestAnimationFrame(loop); });
+    window.coilScene = { frameAt, stop() { auto = running = false; }, speed };   // lets a test step the clock
   };
   K.retint = theme;                                             // for parts added after the start
   theme();

@@ -16,19 +16,18 @@ const RM = 14, ARM = 70, DISK = 85;
 const RC = [3.5, 7, 14, 28, 42], MV = [416, 768, 1000, 860, 688];
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
 
 if (!renderer) {
   const im = new Image(); im.src = '../img/coil-apparatus.jpg'; im.alt = 'The finished wind-turbine apparatus'; im.className = 'fallback';
   canvas.replaceWith(im);
 } else {
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 1, 20, 6000);
+  const camera = new THREE.PerspectiveCamera(28, 1, 20, 6000), speed = Speed(renderer, scene, camera, stage);
 
   /* soft studio reflections */
   {
@@ -270,10 +269,10 @@ if (!renderer) {
   const PH = 240;
   const shape = rc => {
     const flux = new Float32Array(PH + 1), out = new Float32Array(PH), nr = 30, na = 96;
-    for (let k = 0; k <= PH; k++) {
+    for (let k = 0; k <= PH / 2; k++) {                     // the pass is symmetric, so half of it is enough
       const a = (k / PH - .5) * 2 * Math.PI, mx = ARM * Math.cos(a) - ARM, my = ARM * Math.sin(a); let f = 0;
       for (let i = 0; i < nr; i++) { const r = (i + .5) / nr * rc; for (let j = 0; j < na; j++) { const t = (j + .5) / na * 2 * Math.PI; f += bz(Math.hypot(r * Math.cos(t) - mx, r * Math.sin(t) - my)) * r; } }
-      flux[k] = f;
+      flux[k] = flux[PH - k] = f;
     }
     let m = 1e-9; for (let k = 0; k < PH; k++) { out[k] = flux[k] - flux[k + 1]; m = Math.max(m, Math.abs(out[k])); }
     for (let k = 0; k < PH; k++) out[k] /= m; return out;
@@ -335,10 +334,10 @@ if (!renderer) {
   canvas.addEventListener('pointermove', e => { if (hold) { yawD = hold[2] - (e.clientX - hold[0]) * .35; pitD = clamp(hold[3] + (e.clientY - hold[1]) * .25, -12, 45); } });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => hold = null);
 
-  const q = new THREE.Object3D(); let P = where(), ang = CA, run = 0, last = 0, tw = 0, moved = P;
+  const q = new THREE.Object3D(); let P = where(), ang = CA, run = 0, last = 0, tw = 0, moved = P, running = false;
   const frameAt = (now, target) => {
-    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-    P = still ? target : P + (target - P) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - P) < .0004) P = target;
+    const gap = Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, gap); last = now; if (!running) speed.fresh();
+    P = still ? target : P + (target - P) * (1 - Math.exp(-Math.min(.15, gap) * 7)); if (Math.abs(target - P) < .0004) P = target;
     const arrive = k => still ? (P >= k ? 1 : 0) : (P - (k - .15)) / .6;
     const ghost = .55 * (1 - smooth((P - 3.5) / 1));
     frame.set(arrive(1), ghost); spin.set(arrive(2), ghost); magnet.set(arrive(3), ghost); coil.set(arrive(4), ghost); fan.set(arrive(5), 0);
@@ -387,9 +386,10 @@ if (!renderer) {
   };
 
   let live = true, auto = true;
-  const loop = now => { if (!live || !auto) return; frameAt(now, where()); requestAnimationFrame(loop); };
-  const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; last = performance.now(); requestAnimationFrame(loop); } else live = v; });
-  io.observe(stage); requestAnimationFrame(loop);
-  window.coilScene = { frameAt, stop() { auto = false; }, off: () => Math.atan2(Math.sin(ang - CA), Math.cos(ang - CA)) };   // lets a test step the clock
+  const loop = now => { if (!live || !auto || !running) return; speed.pace(now); frameAt(now, where()); requestAnimationFrame(loop); };
+  const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !live) { live = true; if (!running) return; last = performance.now(); requestAnimationFrame(loop); } else live = v; });
+  io.observe(stage);
+  speed.warm().then(() => { if (!auto) return; running = true; last = performance.now(); requestAnimationFrame(loop); });
+  window.coilScene = { frameAt, stop() { auto = running = false; }, speed, off: () => Math.atan2(Math.sin(ang - CA), Math.cos(ang - CA)) };   // lets a test step the clock
 }
 }

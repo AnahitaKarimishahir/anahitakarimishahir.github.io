@@ -17,7 +17,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:30;border-bottom:1px solid transparent;background:color-mix(in srgb,var(--bg) 92%,transparent)}
-header.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--line)}
+header.solid{background:color-mix(in srgb,var(--bg) 96%,transparent);border-color:var(--line)}
 header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:16px}
 header b{font-weight:600;font-size:15px;letter-spacing:.01em}
 header nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
