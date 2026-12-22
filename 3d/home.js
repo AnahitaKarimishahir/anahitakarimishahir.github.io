@@ -3,7 +3,7 @@ const BY = -1200;                                                     // height 
 const CAMS = [[0, 3, 760, 0, 0, 0], [22, 12, 1150, 170, -520, 0], [28, 14, 820, -430, BY + 175, -190], [26, 24, 640, 40, BY + 70, -200], [22, 12, 860, 640, BY + 90, -150], [24, 30, 740, -190, BY + 40, 250], [14, 27, 2700, 40, BY + 20, 20]];
 const SMALL = { 6: [14, 27, 4300, 30, BY + 20, 20] };                // cameras for phones
 const K = Kit({
-  fallback: ['img/portrait.jpg', 'Portrait of Anahita Karimishahir'], shadow: 620, follow: true, cams: CAMS,
+  fallback: ['img/coil-apparatus.jpg', 'The wind-turbine apparatus with a rotating platform above a pickup coil'], shadow: 620, follow: true, cams: CAMS,
   small: SMALL
 });
 if (K) {

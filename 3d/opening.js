@@ -1,4 +1,4 @@
-/* The opening: an oscilloscope. A coil's pulse crosses the screen, a scanning trace draws the portrait, and the photo takes its place.
+/* The opening: an oscilloscope. Its beam sweeps across the screen again and again, drawing the pulses of a coil as a magnet passes.
    Returns the group, where the copper cable leaves, the first camera and step(P, seconds since the start). Units are millimetres. */
 const scopeOpening = K => {
   const { THREE, mat, mesh, cyl, block, box, std, tint } = K, g = new THREE.Group(), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -9,40 +9,28 @@ const scopeOpening = K => {
   g.add(slabZ(330, 190, 120, 12, shell, 0, 0, -120, 3), slabZ(338, 198, 16, 14, shell, 0, 0, -8, 3), slabZ(318, 178, 5, 8, face, 0, 0, 6, 1));
   for (const s of [-1, 1]) { g.add(box(26, 9, 60, mat.black, s * 125, -102, -60)); const arm = box(9, 46, 16, mat.black, s * 128, 116, -60); g.add(arm); } g.add(block(265, 12, 20, mat.black, 0, 134, -60, 3));
   for (let i = 0; i < 9; i++) for (const s of [-1, 1]) g.add(box(1, 70, 3, key, s * 165.2, 0, -100 + i * 9));
-  /* screen: grid and a live trace, drawn on a canvas */
-  const c = document.createElement('canvas'); c.width = 1000; c.height = 720; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  /* screen: grid and a live trace, drawn on a canvas. One square up is 500 mV, so the 14 mm coil's measured 1000 mV peak is two squares */
+  const SW = 1000, SH = 720, Q = .8, SWEEP = 3.4, c = document.createElement('canvas'); c.width = SW * Q; c.height = SH * Q;
+  const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
   g.add(slabZ(196, 146, 4, 5, mat.black, -50, 6, 10, 1)); const scr = mesh(new THREE.PlaneGeometry(184, 132.5), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), -50, 6, 14.4); scr.castShadow = scr.receiveShadow = false; g.add(scr);
-  const SW = 1000, SH = 720, pulse = u => { const a = (u - .43) / .045, b = (u - .57) / .045; return Math.exp(-a * a) - Math.exp(-b * b); };
-  /* the portrait twice: the photo itself, and the same photo drawn by a scanning trace whose beam widens where the photo is bright */
-  const photo = new Image(), scan = document.createElement('canvas'); let ready = false; scan.width = SW; scan.height = SH;
-  photo.onload = () => {
-    const LINES = 90, N = 250, q = document.createElement('canvas'); q.width = N; q.height = LINES; const g2 = q.getContext('2d', { willReadFrequently: true }); g2.drawImage(photo, 0, 0, N, LINES);
-    const d = g2.getImageData(0, 0, N, LINES).data, y = scan.getContext('2d'), dy = SH / LINES, dx = SW / N; y.fillStyle = '#ffb27a';
-    for (let j = 0; j < LINES; j++) {
-      const v = i => { const k = (j * N + clamp(i, 0, N - 1)) * 4; return Math.pow((d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11) / 255, 1.7) * dy * .47 + .35; }, mid = (j + .5) * dy; y.beginPath(); y.moveTo(0, mid - v(0));
-      for (let i = 1; i <= N; i++) y.lineTo(i * dx, mid - v(i)); for (let i = N; i >= 0; i--) y.lineTo(i * dx, mid + v(i)); y.fill();
-    }
-    ready = true;
-  };
-  photo.src = PORTRAIT;
-  const grid = () => {
-    x.globalAlpha = 1; x.fillStyle = '#0d1216'; x.fillRect(0, 0, SW, SH); x.strokeStyle = 'rgba(190,205,215,.2)'; x.lineWidth = 1.5; x.beginPath(); for (let i = 1; i < 10; i++) { x.moveTo(i * 100, 0); x.lineTo(i * 100, SH); } for (let i = 1; i < 8; i++) { x.moveTo(0, i * 90); x.lineTo(SW, i * 90); } x.stroke();
-  };
-  /* a: the pulse is swept; b: the scan draws the portrait downwards; c: the photo takes over */
-  const PULSE = 1.5, SCAN = 3.2, HOLD = .5, FADE = 1.3, END = PULSE + SCAN + HOLD + FADE;
-  const draw = s => {
-    const a = clamp(s / PULSE), b = clamp((s - PULSE - .2) / (SCAN - .2)), c = smooth((s - PULSE - SCAN - HOLD) / FADE); grid();
-    const out = 1 - smooth(b * 5);
-    if (out > 0) {
-      const line = (w, col) => { x.globalAlpha = out; x.strokeStyle = col; x.lineWidth = w; x.lineJoin = 'round'; x.beginPath(); for (let i = 0; i <= 500 * a; i++) { const u = i / 500; x.lineTo(u * SW, 360 - pulse(u) * 235 + Math.sin(i * 12.9898) * 2.2); } x.stroke(); };
-      line(14, 'rgba(255,150,80,.25)'); line(6, '#ffb27a'); x.fillStyle = '#fff'; x.beginPath(); x.arc(a * SW, 360 - pulse(a) * 235, 9, 0, 7); x.fill(); x.font = '600 32px Inter,system-ui,sans-serif'; x.fillStyle = '#ffb27a'; x.fillText('CH1  coil', 24, 46); x.globalAlpha = 1;
-    }
-    if (ready && b > 0 && c < 1) {
-      /* whole lines first, then the one being swept, with the beam spot at its end */
-      const p = b * 90, n = Math.floor(p), lh = SH / 90, e = (p - n) * SW; x.globalAlpha = 1 - c * .6; if (n > 0) x.drawImage(scan, 0, 0, SW, n * lh, 0, 0, SW, n * lh);
-      if (n < 90 && e > 1) { x.drawImage(scan, 0, n * lh, e, lh, 0, n * lh, e, lh); x.fillStyle = '#fff'; x.beginPath(); x.arc(e, (n + .5) * lh, 6, 0, 7); x.fill(); } x.globalAlpha = 1;
-    }
-    if (ready && c > 0) { x.globalAlpha = c; x.drawImage(photo, 0, 0, SW, SH); x.globalAlpha = 1; }
+  const bump = (u, m) => { const a = (u - m) / .028; return Math.exp(-a * a); };
+  const pulse = u => [.25, .75].reduce((v, m) => v + bump(u, m - .0375) - bump(u, m + .0375), 0);
+  const back = document.createElement('canvas'); back.width = c.width; back.height = c.height;
+  {
+    const b = back.getContext('2d'); b.scale(Q, Q); b.fillStyle = '#0d1216'; b.fillRect(0, 0, SW, SH);
+    b.strokeStyle = 'rgba(190,205,215,.2)'; b.lineWidth = 1.5; b.beginPath(); for (let i = 1; i < 10; i++) { b.moveTo(i * 100, 0); b.lineTo(i * 100, SH); } for (let i = 1; i < 8; i++) { b.moveTo(0, i * 90); b.lineTo(SW, i * 90); } b.stroke();
+    b.strokeStyle = 'rgba(190,205,215,.38)'; b.beginPath(); b.moveTo(0, 360); b.lineTo(SW, 360); b.stroke();
+  }
+  const words = () => { x.font = '600 30px Inter,system-ui,sans-serif'; x.fillStyle = '#ffb27a'; x.fillText('CH1   14 mm coil', 24, 56); x.textAlign = 'right'; x.fillText('500 mV/div', SW - 24, 56); x.textAlign = 'left'; };
+  /* u is where the beam is; ahead of it the previous sweep is still fading, after a small dark gap */
+  const draw = (u, n) => {
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(back, 0, 0); x.setTransform(Q, 0, 0, Q, 0, 0); words(); x.lineJoin = 'round';
+    const line = (from, to, sweep, dim) => {
+      if (to - from < .004) return; x.beginPath(); for (let i = Math.ceil(from * 400); i <= to * 400; i++) x.lineTo(i / 400 * SW, 360 - pulse(i / 400) * 180 + Math.sin(i * 12.9898 + sweep * 4.1) * 2);
+      for (const [w, col, a] of [[14, '#ff9650', .22], [5.5, '#ffb27a', 1]]) { x.globalAlpha = a * dim; x.strokeStyle = col; x.lineWidth = w; x.stroke(); }
+    };
+    line(0, u, n, 1); if (n > 0) line(u + .035, 1, n - 1, .5); x.globalAlpha = 1;
+    if (u < 1) { x.fillStyle = '#fff'; x.beginPath(); x.arc(u * SW, 360 - pulse(u) * 180, 8, 0, 7); x.fill(); }
     tex.needsUpdate = true;
   };
   /* knobs, keys and connectors */
@@ -53,10 +41,10 @@ const scopeOpening = K => {
   const bnc = px => { const b = new THREE.Group(); front(b, px, -58, 11); b.add(cyl(11, 4, mat.steel, 0, 2, 0, 6), cyl(7.2, 16, mat.silver, 0, 10, 0, 40), cyl(1.6, 5, mat.steel, 7.4, 14, 0, 12)); return b; };
   const ch1 = bnc(78); bnc(122); ch1.add(cyl(9, 18, mat.steel, 0, 23, 0, 40), cyl(6, 16, mat.black, 0, 39, 0, 32, 4));
   let was = -1;
-  return { g, wire: [V(78, -58, 55), V(80, -66, 86), V(110, -104, 116), V(190, -150, 90)], cam: [-17, 8, 800, -6, 6, 0], small: [-14, 8, 800, 0, -10, 0],
+  return { g, wire: [V(78, -58, 55), V(80, -66, 86), V(110, -104, 116), V(190, -150, 90)], cam: [-17, 8, 890, -26, 4, 0], small: [-14, 8, 860, 0, -62, 0],
     step(P, t) {
-      /* the sequence runs once and rests on the photo; with reduced motion the photo is simply there */
-      const s = still ? END : Math.min(t, END); if (ready || s < PULSE) { if (s !== was) { was = s; draw(s); } }
+      /* about 30 redraws a second are enough; with reduced motion one full sweep is shown */
+      const tick = still ? 0 : Math.floor(t * 30) + 1; if (tick !== was) { was = tick; if (still) draw(1, 0); else { const s = tick / 30 / SWEEP + .3, n = Math.floor(s); draw(s - n, n); } }
       spinners[0].rotation.y = still ? 0 : Math.sin(Math.min(t, 6) * 1.3) * .5;
     } };
 };

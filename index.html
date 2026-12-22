@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anahita Karimishahir</title>
-<meta name="claude:search" content="A personal research portfolio for an undergraduate physics student. An oscilloscope draws the student's portrait on its screen, and its cable leads down to a lab bench where four detailed working 3D models introduce the projects while the page scrolls; below are a short bio, a data story, project cards, posters, coursework and contact. White page with copper accents; an interactive academic portfolio or personal website.">
+<meta name="claude:search" content="A personal research portfolio for an undergraduate physics student. The first screen pairs a poster-style photo and introduction with an oscilloscope showing a live coil signal, and its cable leads down to a lab bench where four detailed working 3D models introduce the projects while the page scrolls; below are a short bio, a data story, project cards, posters, coursework and contact. White page with copper accents; an interactive academic portfolio or personal website.">
 <meta name="description" content="Physics student at St. Lawrence University who builds experiments, models them in Python, and is heading toward mechanical engineering.">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -21,7 +21,7 @@
 <main>
 <div class="ride" id="hello">
  <div class="stage" id="stage">
-  <canvas id="gl" role="img" aria-label="An oscilloscope shows a portrait of Anahita on its screen, and its copper cable leads to a lab bench with four small working experiments"></canvas>
+  <canvas id="gl" role="img" aria-label="An oscilloscope shows the voltage pulses of a coil, and its copper cable leads to a lab bench with four small working experiments"></canvas>
   <a class="tag" href="projects/goldilocks.html" tabindex="-1" aria-hidden="true">Goldilocks Coil</a>
   <a class="tag" href="projects/graphite.html" tabindex="-1" aria-hidden="true">Graphite</a>
   <a class="tag" href="projects/torque.html" tabindex="-1" aria-hidden="true">Torque</a>
@@ -30,10 +30,12 @@
   <div class="scrollcue" id="cue" aria-hidden="true">Scroll<i></i></div>
  </div>
  <div class="beats">
-  <section class="beat"><div class="card3"><div>
-   <h1>Hi, I'm Anahita.</h1>
+  <section class="beat"><div class="card3 poster"><div>
+   <p class="credit">Physics at St. Lawrence University</p>
+   <img src="img/portrait-wide.jpg" alt="Anahita Karimishahir, smiling, outdoors on a snowy campus" width="900" height="600" fetchpriority="high">
+   <h1>Anahita</h1>
    <p>I build experiments, model them in Python, and look for the place where the two disagree.</p>
-   <p class="small">Physics · St. Lawrence University · Class of 2028</p>
+   <p class="credit">Class of 2028</p>
    <div class="links">
     <a class="pill solid" href="#research">See my research</a>
     <a class="pill" href="docs/cv.pdf">CV</a>
@@ -278,7 +280,6 @@
 <script src="3d/speed.js"></script>
 <script src="3d/kit.js"></script>
 <script src="3d/models.js"></script>
-<script src="3d/portrait.js"></script>
 <script src="3d/opening.js"></script>
 <script src="3d/home.js"></script>
 <script>

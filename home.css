@@ -27,6 +27,17 @@ header nav a:hover,header nav a:focus-visible{opacity:1;color:var(--cu)}
 /* the scene itself is in 3d/home.js and 3d/openings.js */
 @media (min-width:761px) and (max-width:1100px){.stage::after{background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 90%,transparent) 32%,transparent 46%)}}
 .card3 .links{pointer-events:auto;margin-top:18px}
+/* the first card is set like a film poster: a credit line, one photo, a large title, small print */
+.poster{max-width:min(33vw,560px);text-align:center;padding-top:64px}
+.poster>div{container-type:inline-size}
+.poster img{width:100%;aspect-ratio:3/2;max-height:42vh;object-fit:cover;object-position:50% 30%}
+.poster h1{font-size:20.6cqi;line-height:.8;letter-spacing:-.01em;text-transform:uppercase;margin:.36em 0 .24em;white-space:nowrap}
+.poster p{font-size:17px;line-height:1.5;margin:0 auto 12px;max-width:25em;text-wrap:balance}
+.poster .credit{font:13px/1.4 "Courier Prime","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+.poster .credit:first-child{margin-bottom:14px}
+.poster .links{justify-content:center;gap:10px;margin-top:16px}
+.poster .pill{padding:0 16px}
+@media(max-width:760px){.poster{max-width:none;padding-top:0}.poster img{max-height:19vh}.poster h1{font-size:17cqi}.poster p{font-size:15px;margin-bottom:8px}.poster .credit{font-size:11px;letter-spacing:.06em}.poster .pill{padding:0 13px;font-size:14px}.poster .links{margin-top:10px}}
 .about{padding-block:clamp(56px,7vw,96px)}
 .about p:not(.meta){font-family:Newsreader,Georgia,serif;font-size:clamp(22px,2.3vw,30px);line-height:1.4;max-width:34em;margin:0}
 .links{pointer-events:auto}
