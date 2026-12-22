@@ -1,0 +1,51 @@
+/* scroll story: a sticky 3D stage with text cards passing over it */
+.ride{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--bg),var(--alt))}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{position:absolute;inset:0;margin:auto;max-width:min(750px,90%);height:auto}
+.beats{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.beat{min-height:135vh;padding-inline:max(6vw,20px)}
+.beat.long{min-height:420vh}
+.card3{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:370px}
+.card3 h1{font-size:clamp(44px,5.6vw,76px);margin-bottom:14px}
+.card3 h2{font-size:clamp(30px,3.2vw,42px);margin:0 0 12px}
+.card3 p{font-size:18px;margin:0 0 .8em}
+.card3 .small{font-size:14px;color:var(--soft)}
+.card3 a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:761px){.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 26%,transparent 44%)}}
+.scope,.rail{z-index:2}
+@media(min-width:761px) and (max-width:1100px){.stage::after{background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 90%,transparent) 36%,transparent 56%)}.card3{max-width:300px}.card3 p{font-size:16px}}
+/* oscilloscope panel */
+.scope{position:absolute;right:max(4vw,16px);top:84px;width:250px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 95%,transparent);opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s;pointer-events:none}
+.scope.on{opacity:1;transform:none}
+.scope svg{display:block;width:100%;height:auto;overflow:visible}
+.scope .read{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.scope .read b{font-size:22px;color:var(--ink)}
+.scope .dots{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s}
+.scope.data .dots{max-height:170px;opacity:1}
+.scope .cap{font-size:13px;color:var(--soft);margin:8px 0 0;line-height:1.4}
+.rail{position:absolute;right:max(4vw,16px);bottom:28px;font-size:14px;color:var(--soft);margin:0;transition:opacity .4s}
+@media(max-width:760px){
+ .card3{justify-content:flex-end;max-width:none;padding-bottom:22px}
+ .card3>div{background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+ .card3 h1{font-size:42px}.card3 h2{font-size:28px}.card3 p{font-size:16px}
+ .scope{top:66px;width:190px;padding:10px 12px}.scope .read b{font-size:18px}
+ .scope .cap,.rail{display:none}
+}
+@media(prefers-reduced-motion:reduce){.scope,.scope .dots{transition:none}}
+/* shared by the newer pages */
+.scope canvas{display:block;width:100%}
+.scope{width:260px}
+.case .demo{font-size:14px;color:var(--soft)}
+header .in a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none}
+@media(max-width:760px){.scope{width:200px}}
+.lab canvas{display:block;width:100%;background:var(--bg);border-radius:8px}
+/* home: labels that float over the small models */
+.tag{position:absolute;left:0;top:0;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);font-size:15px;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,border-color .2s,color .2s}
+.tag.on{opacity:1;visibility:visible}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+.links3{display:flex;flex-direction:column}
+@media(max-width:760px){.tag{display:none}}
+.beats section{padding-block:0;border:0}
+:root{--blue3:light-dark(#2f62ab,#86a8de)}

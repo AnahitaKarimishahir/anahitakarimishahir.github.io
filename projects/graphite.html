@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levitating graphite as an airflow sensor · Anahita Karimishahir</title>
+<meta name="claude:search" content="A scroll-driven 3D story of a graphite flake floating over a checkerboard of magnets. A green laser fails to move it, then a small fan makes it shake as airspeed rises; an interactive airspeed slider follows. White page with copper accents; an interactive physics explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../case.css"><link rel="stylesheet" href="../3d/scene.css">
+</head>
+<body>
+<header><div class="in"><b><a href="../index.html" style="color:inherit;text-decoration:none">Anahita Karimishahir</a></b>
+<nav aria-label="Projects"><a href="goldilocks.html">Goldilocks Coil</a><a href="graphite.html">Graphite sensor</a><a href="torque.html">Torque</a><a href="gelatin.html">Gelatin</a></nav></div></header>
+
+<main>
+<div class="ride" id="ride">
+ <div class="stage" id="stage">
+  <canvas id="gl" role="img" aria-label="3D model of a graphite flake floating over magnets, with a laser and then a fan, assembled as you scroll"></canvas>
+  <div class="scope" id="scope" aria-hidden="true">
+   <div class="read"><span id="sR">Beam on</span><b id="sV">0 min</b></div>
+   <canvas id="plot"></canvas>
+   <p class="cap" id="cap"></p>
+  </div>
+  <p class="rail" id="rail" aria-hidden="true">Drag to look around</p>
+ </div>
+ <div class="beats">
+  <section class="beat"><div class="card3"><div>
+   <h1>Levitating graphite</h1>
+   <p>A flake of graphite, floating with no power at all. I wanted to push it with light. It had other plans.</p>
+   <p class="small">Instrumentation Lab · Fall 2025 · Mentor: Dr. Munir Pirbhai</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The checkerboard</h2>
+   <p>Two rows of small magnets, with their poles alternating. <b style="color:light-dark(#b83a68,#ec7fa6)">Pink</b> faces point north up, <b style="color:light-dark(#2f62ab,#86a8de)">blue</b> south.</p>
+   <p>My first magnets were too weak and nothing floated. A set three times stronger worked.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>It floats</h2>
+   <p>Graphite pushes back weakly against any magnetic field. Between alternating poles, that push is just enough to lift a flake 0.09 inches thick and hold it in place.</p>
+   <p class="small">Gap drawn larger than life. The red dot is the mark I tracked on video.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Plan A: push it with light</h2>
+   <p>A green laser pointing straight down, two polarizers to set its brightness, and a power meter to measure it.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Twenty minutes later</h2>
+   <p>Nothing. I thinned the graphite, focused the beam and waited. The laser was simply not strong enough.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Plan B: air</h2>
+   <p>With data due, I swapped the laser for a small fan on an adjustable supply. An anemometer checks the airspeed and a camera films the flake from above.</p>
+  </div></div></section>
+  <section class="beat long"><div class="card3"><div>
+   <h2>Turn up the wind</h2>
+   <p>From 0.8 to 1.5 m/s, the flake shakes more, though not smoothly. Tracker follows the dot, and Python turns its path into one number: the RMS amplitude.</p>
+   <p class="small">Keep scrolling to raise the airspeed. Motion enlarged so you can see it.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Then it goes quiet</h2>
+   <p>By 1.6 m/s the shaking drops to about a quarter of its peak. That points to a threshold, or a change in how the air flows around the flake.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>A wrong plan, a working experiment</h2>
+   <p>The original plan came from ChatGPT. Testing it at the bench is what turned it into something that worked, with magnets and graphite that cost under $50.</p>
+   <p class="small">Next, control the wind yourself.</p>
+  </div></div></section>
+ </div>
+</div>
+<div class="case">
+ <p class="lead">This project began with an experiment plan written by ChatGPT. My job was to find its flaws. It didn't survive contact with the lab bench, so I redesigned it into something that worked.</p>
+
+ <div class="facts">
+  <div><b>6 weeks</b>independent project</div>
+  <div><b>Under $50</b>magnets and graphite</div>
+  <div><b>0.8–2.1 m/s</b>airspeeds tested</div>
+  <div><b>Python</b>RMS, detrending, FFT</div>
+ </div>
+
+
+<h2>Try it yourself</h2>
+ <p>Set the airspeed and watch the flake from above, the way my camera saw it.</p>
+ <div class="lab">
+  <div class="row">
+   <div>
+    <canvas id="top" role="img" aria-label="Top view of the flake shaking over the magnets"></canvas>
+    <label for="v">Airspeed: <span class="out" id="vv">1.0 m/s</span></label>
+    <input id="v" type="range" min="0.8" max="1.7" step="0.1" value="1">
+   </div>
+   <div><canvas id="chart" role="img" aria-label="RMS amplitude versus airspeed: it rises unevenly to a peak at 1.5 metres per second, then drops at 1.6"></canvas>
+    <div class="stats"><div><b id="sA">–</b>RMS amplitude</div><div><b id="sP">–</b>of the peak</div><div><b>1.5 m/s</b>where it peaked</div></div>
+   </div>
+  </div>
+  <p class="note">Amplitudes are read off the graph on my poster. The motion itself is simulated and scaled to match them.</p>
+ </div>
+
+ <h2>The idea</h2>
+ <p>Pyrolytic graphite repels magnetic fields weakly, enough to float above a checkerboard of magnets. Sitting in that balance point, it's sensitive to tiny forces. Airflow sensors that work at low speeds are often expensive, so a floating flake could be the basis of a cheap, very sensitive one.</p>
+
+ <h2>How the project unfolded</h2>
+ <ol class="timeline">
+  <li><b>Week 1: read critically and order parts</b>I worked through the AI-generated plan, picked out what it got wrong or left vague, and sourced magnets and graphite for under $50.</li>
+  <li><b>Weeks 2 to 4: the laser version</b>The plan said light would heat the graphite and push it. I set up a green laser with two polarizers to control intensity and a Thorlabs power meter to measure it.</li>
+  <li><b>Week 5: it doesn't move</b>Even after thinning the graphite to 0.09 in, focusing the beam and leaving it on for 20 minutes, nothing moved. The laser simply wasn't strong enough. With data due, I switched to my backup plan.</li>
+  <li><b>Week 5: airflow instead</b>I mounted a small fan on an adjustable supply, measured reference airspeeds with an anemometer, and filmed the flake from above. I calibrated Tracker using the known width of the magnets.</li>
+  <li><b>Week 6: make it rigorous</b>I lowered the camera, re-oriented the fan for sensitivity, pushed to lower speeds, and rotated and re-ran the setup to build error bars.</li>
+ </ol>
+
+ <div class="pics">
+  <figure><img src="../img/graphite-lasers.jpg" alt="Laser beams hitting graphite above magnets" width="356" height="200" loading="lazy"><figcaption>The laser approach</figcaption></figure>
+  <figure><img src="../img/graphite-powermeter.jpg" alt="Optical power meter and laser setup on an optical table" width="750" height="562" loading="lazy"><figcaption>Measuring laser power</figcaption></figure>
+  <figure><img src="../img/graphite-magnets.jpg" alt="Graphite floating over an array of block magnets" width="544" height="371" loading="lazy"><figcaption>The floating flake</figcaption></figure>
+ </div>
+
+ <h2>What I found</h2>
+ <p>Raw position plots didn't show much, so I used RMS amplitude: how far the flake shakes around its average position once slow drift is removed. Along the airflow, the RMS amplitude generally grew with speed from 0.8 to a peak at 1.5 m/s, then dropped sharply by 1.6 m/s, which suggests a threshold or a change in how the air flows around it. The dominant FFT frequency was measurable at every speed but not simply linear in speed.</p>
+ <p>So the flake does respond to gentle airflow, but before it can be a calibrated sensor I'd need more trials around that threshold and a closer look at the flow regime.</p>
+
+ <p class="callout">The AI's plan was a useful starting point and a wrong answer. Testing it is what turned it into an experiment.</p>
+
+ <h2>Poster</h2>
+ <figure class="wide"><a href="../img/graphite-poster.jpg"><img src="../img/graphite-poster.jpg" alt="Poster: Exploring Airflow-Induced Oscillations of Levitated Graphite for Flow Sensing" width="1920" height="1440" loading="lazy"></a><figcaption>Click to enlarge.</figcaption></figure>
+
+ <div class="next"><a href="goldilocks.html">← Goldilocks Coil</a><a href="torque.html">Next: Measuring torque three ways →</a></div>
+</div>
+</main>
+<script src="../3d/vendor/three.min.js"></script>
+<script src="../3d/kit.js"></script>
+<script src="../3d/models.js"></script>
+<script src="../3d/graphite.js"></script>
+
+</body>
+</html>

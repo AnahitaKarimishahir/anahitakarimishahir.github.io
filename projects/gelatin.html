@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watching gelatin set with laser light · Anahita Karimishahir</title>
+<meta name="claude:search" content="A scroll-driven 3D story of a laser experiment. A red beam is routed across an optical table into a gelatin sample, the view zooms inside as loose strands knit into a network and scatter more light, and measured data draw themselves; an interactive curve-fitting panel follows. White page with copper accents; an interactive physics explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../case.css"><link rel="stylesheet" href="../3d/scene.css">
+</head>
+<body>
+<header><div class="in"><b><a href="../index.html" style="color:inherit;text-decoration:none">Anahita Karimishahir</a></b>
+<nav aria-label="Projects"><a href="goldilocks.html">Goldilocks Coil</a><a href="graphite.html">Graphite sensor</a><a href="torque.html">Torque</a><a href="gelatin.html">Gelatin</a></nav></div></header>
+
+<main>
+<div class="ride" id="ride">
+ <div class="stage" id="stage">
+  <canvas id="gl" role="img" aria-label="3D model of an optical table with a laser, mirrors and a gelatin sample, assembled as you scroll"></canvas>
+  <div class="scope" id="scope" aria-hidden="true">
+   <div class="read"><span id="sR">Sample</span><b id="sV">55 °C</b></div>
+   <canvas id="plot"></canvas>
+   <p class="cap" id="cap"></p>
+  </div>
+  <p class="rail" id="rail" aria-hidden="true">Drag to look around</p>
+ </div>
+ <div class="beats">
+  <section class="beat"><div class="card3"><div>
+   <h1>Watching gelatin set</h1>
+   <p>As gelatin cools, its molecules knit into a net. You can't see it happen, but a laser can.</p>
+   <p class="small">Modern Physics II · Spring 2025 · Team of three</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Steer the beam</h2>
+   <p>A laser, two mirrors to aim it, and an iris to clean up its edge.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Split it</h2>
+   <p>A beam splitter sends part of the light to a photodiode. If the laser itself drifts, the photodiode shows it.</p>
+   <p class="small">It did drift. Hot water in place of gelatin taught us to warm the laser up for an hour first.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The sample</h2>
+   <p>Gelatin in salt water, warmed to 55&nbsp;°C, in a small clear cell 12 inches from the splitter.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Look from the side</h2>
+   <p>A fiber leads to a spectrometer at 90° to the beam. It only sees light that the sample scatters.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Inside, at 55&nbsp;°C</h2>
+   <p>The strands float loose. Most of the light passes straight through.</p>
+   <p class="small">Not to scale: real strands are far smaller.</p>
+  </div></div></section>
+  <section class="beat long"><div class="card3"><div>
+   <h2>Now let it cool</h2>
+   <p>Between 40 and 20&nbsp;°C the strands twist around each other and lock into a network that traps the water. Every junction is one more place for light to bounce.</p>
+   <p class="small">Keep scrolling to cool the sample.</p>
+  </div></div></section>
+  <section class="beat long"><div class="card3"><div>
+   <h2>The curve draws itself</h2>
+   <p>One reading a minute for two and a half hours. The scattered light climbs as the net forms, and an Avrami curve, a standard model for how structures grow, follows the climb.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Why it matters</h2>
+   <p>Eye clinics use reflected light to read the layers of the retina. A gel whose scattering you can predict could be a cheap stand-in for testing those scanners.</p>
+   <p class="small">Next, try fitting the curve yourself.</p>
+  </div></div></section>
+ </div>
+</div>
+<div class="case">
+ <p class="lead">As gelatin cools, its molecules knit into a network that scatters more light. We set out to watch that happen with a laser, and to ask whether a gel could stand in for tissue when testing OCT eye scanners.</p>
+
+ <div class="facts">
+  <div><b>Several weeks</b>of setup redesigns</div>
+  <div><b>3 hours</b>longest single run</div>
+  <div><b>Spectrometer</b>at 90° to the sample</div>
+  <div><b>Avrami fit</b>in Python</div>
+ </div>
+
+
+<h2>Try it yourself</h2>
+ <p>These are the readings from our minute-by-minute run. Move the two sliders until the curve follows the points: <i>k</i> sets how fast the gel forms, <i>n</i> sets the shape of the curve.</p>
+ <div class="lab">
+  <canvas id="chart" role="img" aria-label="Scattered light versus time: 150 readings rising from about 4000 to 5400 counts, with an adjustable Avrami curve"></canvas>
+  <div class="row" style="margin-top:8px">
+   <div><label for="k">Rate k: <span class="out" id="kv"></span></label><input id="k" type="range" min="0.004" max="0.08" step="0.001" value="0.01"></div>
+   <div><label for="n">Shape n: <span class="out" id="nv"></span></label><input id="n" type="range" min="0.4" max="1.6" step="0.01" value="0.6"></div>
+  </div>
+  <div class="seg"><button type="button" id="ours">Show our fit</button></div>
+  <div class="stats"><div><b id="sE">–</b>typical miss (counts)</div><div><b id="sB">–</b>miss with our fit</div><div><b>±0.2</b>our uncertainty on n</div></div>
+  <p class="note">Points are read off the plot in my notebook. Our fit gave k = 0.022 ± 0.007 and n = 0.82 ± 0.2. The scatter around the curve is real: people talking and a cooling room both showed up in the data.</p>
+ </div>
+
+ <h2>How the project unfolded</h2>
+ <ol class="timeline">
+  <li><b>Choosing the experiment</b>Starting from the gel-formation experiment in <i>Laser Experiments for Beginners</i> (Zare et al.), we researched how gelatin's structure changes as it cools, from loose coils to a full 3D network.</li>
+  <li><b>First setups: a trend, but the wrong one</b>Two photodiodes, one as a reference, gave a trend we didn't expect. We suspected light bouncing off the frosted cuvette walls.</li>
+  <li><b>Testing the setup itself</b>We ran three-hour trials with plain hot water. The intensity drifted after about an hour, which told us the laser needed an hour of warm-up before every trial.</li>
+  <li><b>Final setup</b>We switched to a clear-walled cuvette, read the scattered light with a fiber spectrometer at 90°, and kept a photodiode as a control on the oscilloscope.</li>
+  <li><b>Analysis</b>We fit logarithmic and Avrami models to the intensity over time and checked the residuals.</li>
+ </ol>
+
+ <div class="pics">
+  <figure><img class="fit" src="../img/gel-diagram.jpg" alt="Diagram: laser, beam splitter, sample and detector" width="734" height="565" loading="lazy"><figcaption>The idea</figcaption></figure>
+  <figure><img src="../img/gel-bench.jpg" alt="Optical table with mirrors and mounts" width="742" height="557" loading="lazy"><figcaption>An early version of the bench</figcaption></figure>
+  <figure><img src="../img/gel-setup.jpg" alt="Red laser beam passing through optics toward the sample" width="509" height="382" loading="lazy"><figcaption>Running in the dark</figcaption></figure>
+ </div>
+
+ <h2>What we found</h2>
+ <p>Scattered light rose as the gel formed, as we predicted, and one run closely followed the Avrami model, which describes how structures nucleate and grow. Like OCT, which reads layers of the eye from reflected light, our signal tracked a change in structure through a change in scattering. That suggests a gel like this could help calibrate OCT scanners.</p>
+ <figure class="wide"><img src="../img/gel-avrami.jpg" alt="Intensity versus time with an S-shaped Avrami fit" width="662" height="548" loading="lazy" style="max-width:min(520px,100%)"><figcaption>One run with the Avrami model fit.</figcaption></figure>
+
+ <h2>What I'd do differently</h2>
+ <p>Our Avrami exponent came out below 1, possibly because the square cuvette made the gel form first near its edges, so a round cuvette is the first change I'd make. Talking near the setup and the room cooling over the afternoon both showed up as noise, so I'd also control temperature. Most of all, we spent so long finding a working setup that our uncertainty analysis was thinner than I wanted. That lesson changed how I ran every project after this one.</p>
+
+ <h2>Poster</h2>
+ <figure class="wide"><a href="../img/gel-poster.jpg"><img src="../img/gel-poster.jpg" alt="Poster: Intensity of Light Scattering in NaCl Gel Solution, Replicating OCT Scans" width="1134" height="850" loading="lazy"></a><figcaption>Team poster. Click to enlarge.</figcaption></figure>
+
+ <div class="next"><a href="torque.html">← Measuring torque three ways</a><a href="../index.html#research">All projects →</a></div>
+</div>
+</main>
+<script src="../3d/vendor/three.min.js"></script>
+<script src="../3d/kit.js"></script>
+<script src="../3d/models.js"></script>
+<script src="../3d/gel-data.js"></script>
+<script src="../3d/gelatin.js"></script>
+
+</body>
+</html>

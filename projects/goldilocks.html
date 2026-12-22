@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Goldilocks Coil · Anahita Karimishahir</title>
+<meta name="claude:search" content="A scroll-driven 3D story of a small wind-turbine generator. Scrolling assembles the base, rotor, magnet and coil, starts a fan, reveals magnetic field lines and swaps coil sizes while an oscilloscope shows the voltage; an interactive chart follows. Clean white page with copper accents; an interactive physics explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../case.css"><link rel="stylesheet" href="../3d/scene.css">
+</head>
+<body>
+<header><div class="in"><b><a href="../index.html" style="color:inherit;text-decoration:none">Anahita Karimishahir</a></b>
+<nav aria-label="Projects"><a href="goldilocks.html">Goldilocks Coil</a><a href="graphite.html">Graphite sensor</a><a href="torque.html">Torque</a><a href="gelatin.html">Gelatin</a></nav></div></header>
+
+<main>
+<div class="ride" id="ride">
+ <div class="stage" id="stage">
+  <canvas id="gl" role="img" aria-label="3D model of the wind-turbine generator, assembled step by step as you scroll"></canvas>
+  <div class="scope" id="scope" aria-hidden="true">
+   <div class="read"><span id="sR">14 mm coil</span><b id="sV">0 mV</b></div>
+   <svg viewBox="0 0 220 96"><path d="M0 48H220M55 0V96M110 0V96M165 0V96" stroke="currentColor" stroke-opacity=".12" fill="none"/><polyline id="wave" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>
+   <div class="dots"><svg viewBox="0 0 220 120" id="mini"></svg></div>
+   <p class="cap">Height: my measured peak. Pulse shape: calculated.</p>
+  </div>
+  <p class="rail" id="rail" aria-hidden="true">Drag to look around</p>
+ </div>
+ <div class="beats">
+  <section class="beat"><div class="card3"><div>
+   <h1>The Goldilocks Coil</h1>
+   <p>In summer 2025 I built a small wind turbine to make electricity you can see and test.</p>
+   <p>Scroll to put it together.</p>
+   <p class="small">SLU Summer Research Fellowship · Mentor: Dr. Munir Pirbhai</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The body</h2>
+   <p>A slotted base on four legs, two posts and a crossbar. The slots hold the coils, so one size can be swapped for another.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The rotor</h2>
+   <p>A Savonius turbine made from a cut plastic bottle and cardboard, on a threaded shaft. Below it sits a clear disk that I cut and sanded in the shop.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The magnet</h2>
+   <p>It bolts under the disk, 70 mm from the center. Its radius is 14 mm, and I measured 470 mT at its face with a Hall probe.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The coil</h2>
+   <p>40 turns of red copper wire, wound by hand on a cylinder. The magnet clears it by less than a millimeter.</p>
+   <p class="small">The wires lead to an oscilloscope.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Wind</h2>
+   <p>The fan starts, the bottle catches the air and the disk turns. At full speed, one turn took 0.19 seconds.</p>
+   <p class="small">Slowed down here so you can follow the magnet.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The invisible part</h2>
+   <p>The magnet's field loops out of one face and back around to the other. Each time it sweeps over the coil, the changing flux pushes a pulse of voltage through the wire.</p>
+   <p class="small">Field lines calculated for a disk magnet of this radius.</p>
+  </div></div></section>
+  <section class="beat long"><div class="card3"><div>
+   <h2>Now change the coil</h2>
+   <p>Five coils, from 3.5 to 42 mm in radius. The magnet stays the same.</p>
+   <p>On the coil's face, <b style="color:light-dark(#b83a68,#ec7fa6)">pink</b> is field pointing up and <b style="color:var(--blue3)">blue</b> is field coming back down. A bigger coil catches both, and they cancel.</p>
+   <p class="small">Keep scrolling to swap coils.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Not too small, not too big</h2>
+   <p>The best coil matched the magnet: 14 mm, about 1.0 V. My first model said the biggest coil would win.</p>
+   <p class="small">Next, try every size yourself.</p>
+  </div></div></section>
+ </div>
+</div>
+<div class="case">
+ <p class="lead">I built a small wind-turbine generator to make Faraday's law something students can see and test. Along the way it showed me that a bigger pickup coil doesn't always give a bigger voltage.</p>
+
+ <div class="facts">
+  <div><b>Summer 2025</b>research fellowship</div>
+  <div><b>5 coils</b>3.5 to 42 mm radius</div>
+  <div><b>1.0 V peak</b>at the 14 mm coil</div>
+  <div><b>Python</b>NumPy, SciPy, Matplotlib</div>
+ </div>
+
+
+ <h2>Try it yourself</h2>
+ <p>Drag the slider to change the coil's radius and watch the magnet sweep over it. The chart shows what I measured for each of my five coils, next to the models I compared against.</p>
+
+ <div class="lab" id="lab">
+  <div class="row">
+   <div>
+    <svg id="top" viewBox="-70 -50 140 100" role="img" aria-label="Top view: a magnet sweeping across a pickup coil">
+     <defs>
+      <radialGradient id="fieldU"><stop offset="0" stop-color="#c0436f" stop-opacity=".85"/><stop offset=".99" stop-color="#c0436f" stop-opacity=".85"/><stop offset="1" stop-color="#c0436f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fieldR"><stop offset="0" stop-color="#c0436f" stop-opacity=".9"/><stop offset=".3" stop-color="#c0436f" stop-opacity=".45"/><stop offset=".43" stop-color="#c0436f" stop-opacity="0"/><stop offset=".55" stop-color="#3f6fb5" stop-opacity=".35"/><stop offset=".8" stop-color="#3f6fb5" stop-opacity=".12"/><stop offset="1" stop-color="#3f6fb5" stop-opacity="0"/></radialGradient>
+     </defs>
+     <circle id="fld" r="28" fill="url(#fieldR)"/>
+     <circle id="mag" r="14" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 1.5"/>
+     <circle id="coil" r="14" fill="none" stroke="#b5651d" stroke-width="1.6"/>
+     <text x="-66" y="46" font-size="5" fill="currentColor" opacity=".7">Top view · dashed circle = magnet · copper ring = coil</text>
+    </svg>
+    <label for="r">Coil radius: <span class="out" id="rv">14 mm</span></label>
+    <input id="r" type="range" min="3.5" max="42" step="0.5" value="14">
+    <div class="seg" role="group" aria-label="Model to compare">
+     <button type="button" id="mU" aria-pressed="false">My first model</button>
+     <button type="button" id="mR" aria-pressed="true">With return flux</button>
+    </div>
+   </div>
+   <div>
+    <svg id="chart" role="img" aria-label="Peak voltage versus coil radius: measurements and model"></svg>
+    <div class="stats">
+     <div><b id="sMeas">1000 mV</b>measured</div>
+     <div><b id="sMod">–</b><span id="sModL">model</span></div>
+     <div><b id="sNear">14 mm</b>nearest coil I built</div>
+    </div>
+   </div>
+  </div>
+  <p class="note" id="note"></p>
+ </div>
+
+ <h2>How the project unfolded</h2>
+ <ol class="timeline">
+  <li><b>Early June: plan the coils on paper</b>I worked out from Faraday's law how many turns a coil needed to give at least 100 mV on the oscilloscope, and settled on 40 turns per coil.</li>
+  <li><b>June: build</b>I modeled parts in Autodesk Fusion, cut and sanded the rotating platform in the machine shop, mounted the magnets and wound the coils. I measured the magnet's field with a Hall probe (about 470 mT).</li>
+  <li><b>Late June: first model</b>I wrote a Python model that assumed a uniform field over the magnet's face. It tracked my early data in trend but kept underestimating it, by a different factor for each coil and magnet.</li>
+  <li><b>Mid-July: the surprise</b>The full data set rose to 1.0 V at 14 mm and then fell for 28 and 42 mm coils. My model kept climbing. I traced it to the magnet's return flux: beyond its edge, the field points the other way, so a large coil adds flux that cancels.</li>
+  <li><b>July: revise the model</b>I used Gemini to draft a version that computes a non-uniform field at every point of a grid across the coil, then tested it against my measurements.</li>
+  <li><b>End of July: poster</b>I framed the apparatus as a hands-on way to teach induction.</li>
+ </ol>
+
+ <div class="pics">
+  <figure><img src="../img/coil-apparatus.jpg" alt="The finished apparatus on a lab bench" width="750" height="562" loading="lazy"><figcaption>The finished apparatus</figcaption></figure>
+  <figure><img src="../img/coil-parts.jpg" alt="Machined parts, magnets and wound coils on a workshop bench" width="750" height="562" loading="lazy"><figcaption>Parts and coils I made</figcaption></figure>
+ </div>
+
+ <p class="callout">The coil that should have won, the biggest one, lost. Finding out why taught me more than the result I expected would have.</p>
+
+ <h2>A loose end I'd still like to explain</h2>
+ <p>When I connected coils in series, one, two and three coils all gave 1.0 V. Four coils gave 1.12 V, a 12% jump that only appeared with all four. I checked winding direction and tried adjacent and opposite placements, and the pattern held. I haven't explained it yet, and it's the first thing I'd test with more time.</p>
+
+ <h2>Poster</h2>
+ <figure class="wide"><a href="../img/coil-poster.jpg"><img src="../img/coil-poster.jpg" alt="Poster: Bringing Electricity to Life, A Hands-On Exploration of Electromagnetic Induction" width="1920" height="1440" loading="lazy"></a><figcaption>Bringing Electricity to Life: A Hands-On Exploration of Electromagnetic Induction. Click to enlarge.</figcaption></figure>
+ <p class="meta">Funded by the Eric S. Smith '30 University Fellows Endowment Fund and the Daniel F. '65 &amp; Ann H. Sullivan Endowment for Student/Faculty Research.</p>
+
+ <div class="next"><a href="../index.html#research">← All projects</a><a href="graphite.html">Next: Levitating graphite →</a></div>
+</div>
+</main>
+<script src="../3d/vendor/three.min.js"></script>
+<script src="../3d/goldilocks.js"></script>
+<script>
+{
+ const R=14, rs=[3.5,7,14,28,42], meas=[416,768,1000,860,688], first=[91.37,263.26,620.8,1085.77,1207.77];
+ // simple profile with a reversed outer ring, in the spirit of my revised model
+ const A=12, B=8, Bz=s=>(1-s*s/(A*A))*Math.exp(-s*s/(2*B*B));
+ const peak=rc=>{
+  const n=24,m=56,pts=[];
+  for(let i=0;i<n;i++){const r=(i+.5)/n*rc;for(let j=0;j<m;j++){const t=j/m*2*Math.PI;pts.push([r*Math.cos(t),r*Math.sin(t),r*(rc/n)*(2*Math.PI/m)])}}
+  let prev=null,best=0;
+  for(let x=-80;x<=80;x+=1){let f=0;for(const p of pts)f+=Bz(Math.hypot(p[0]-x,p[1]))*p[2];if(prev!==null)best=Math.max(best,Math.abs(f-prev));prev=f}
+  return best;
+ };
+ const grid=[];for(let r=2;r<=44;r+=1)grid.push(r);
+ const raw=grid.map(peak), atMeas=rs.map(peak);
+ const k=atMeas.reduce((a,v,i)=>a+v*meas[i],0)/atMeas.reduce((a,v)=>a+v*v,0);
+ const rev=raw.map(v=>v*k), revAt=r=>peak(r)*k;
+
+ const $=id=>document.getElementById(id);
+ const slider=$('r'), chart=$('chart'), coil=$('coil'), mag=$('mag'), fld=$('fld');
+ let model='R';
+ const ns='http://www.w3.org/2000/svg';
+ const el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const css=getComputedStyle(document.documentElement);
+
+ const draw=()=>{
+  const W=chart.clientWidth||400,H=Math.round(W*.8),L=46,Rm=12,T=66,Bm=36;
+  chart.setAttribute('viewBox',`0 0 ${W} ${H}`);chart.replaceChildren();
+  const x=v=>L+(v/45)*(W-L-Rm), y=v=>H-Bm-(v/1300)*(H-T-Bm);
+  for(let v=0;v<=1200;v+=400){chart.append(el('line',{x1:L,x2:W-Rm,y1:y(v),y2:y(v),stroke:'currentColor','stroke-opacity':.12}));const t=el('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':12,fill:'currentColor','fill-opacity':.6});t.textContent=v;chart.append(t)}
+  for(let v=0;v<=40;v+=10){const t=el('text',{x:x(v),y:H-Bm+18,'text-anchor':'middle','font-size':12,fill:'currentColor','fill-opacity':.6});t.textContent=v;chart.append(t)}
+  const xl=el('text',{x:(L+W)/2,y:H-4,'text-anchor':'middle','font-size':12,fill:'currentColor','fill-opacity':.75});xl.textContent='Coil radius (mm)';chart.append(xl);
+  const yl=el('text',{x:12,y:16,'font-size':12,fill:'currentColor','fill-opacity':.75});yl.textContent='Peak voltage (mV)';chart.append(yl);
+  const rc=+slider.value;
+  chart.append(el('line',{x1:x(rc),x2:x(rc),y1:T,y2:H-Bm,stroke:'#b5651d','stroke-width':1.5,'stroke-dasharray':'4 3'}));
+  if(model==='U'){
+   chart.append(el('polyline',{points:rs.map((r,i)=>x(r)+','+y(first[i])).join(' '),fill:'none',stroke:'currentColor','stroke-opacity':.45,'stroke-dasharray':'5 4','stroke-width':1.5}));
+   rs.forEach((r,i)=>chart.append(el('circle',{cx:x(r),cy:y(first[i]),r:5,fill:'var(--bg)',stroke:'currentColor','stroke-opacity':.6,'stroke-width':1.5})));
+  }else{
+   chart.append(el('polyline',{points:grid.map((r,i)=>x(r)+','+y(rev[i])).join(' '),fill:'none',stroke:'#3f6fb5','stroke-width':2}));
+  }
+  rs.forEach((r,i)=>chart.append(el('circle',{cx:x(r),cy:y(meas[i]),r:6,fill:'#a8552a'})));
+  const lg=[['#a8552a','Measured'],[model==='U'?'#888':'#3f6fb5',model==='U'?'My first model (uniform field)':'With return flux (illustration)']];
+  lg.forEach(([c,s],i)=>{const g=el('g',{});g.append(el('rect',{x:12,y:24+i*18,width:10,height:10,fill:c,rx:2}));const t=el('text',{x:28,y:33+i*18,'font-size':12,fill:'currentColor'});t.textContent=s;g.append(t);chart.append(g)});
+ };
+ const nearest=rc=>rs.reduce((b,r,i)=>Math.abs(r-rc)<Math.abs(rs[b]-rc)?i:b,0);
+ const update=()=>{
+  const rc=+slider.value;$('rv').textContent=rc+' mm';coil.setAttribute('r',rc);
+  const i=nearest(rc);$('sNear').textContent=rs[i]+' mm';$('sMeas').textContent=meas[i]+' mV';
+  if(model==='U'){$('sMod').textContent=Math.round(first[i])+' mV';$('sModL').textContent='first model, same coil'}
+  else{$('sMod').textContent=Math.round(revAt(rc))+' mV';$('sModL').textContent='return-flux sketch'}
+  $('note').textContent=model==='U'
+   ?'My first model assumed the field was uniform across the magnet face. It predicts the voltage keeps rising with coil size, which my measurements contradict above 14 mm.'
+   :'Pink is field pointing up; blue is the weaker return flux pointing down. Once the coil reaches past the pink core, it starts catching blue flux that cancels. This curve is a simple illustration scaled to my data, not a formal fit.';
+  fld.setAttribute('fill',model==='U'?'url(#fieldU)':'url(#fieldR)');fld.setAttribute('r',model==='U'?14:28);
+  draw();
+ };
+ const setModel=m=>{model=m;$('mU').setAttribute('aria-pressed',m==='U');$('mR').setAttribute('aria-pressed',m==='R');update()};
+ $('mU').addEventListener('click',()=>setModel('U'));$('mR').addEventListener('click',()=>setModel('R'));
+ slider.addEventListener('input',update);
+ const ro=new ResizeObserver(draw);ro.observe(chart);
+ const still=matchMedia('(prefers-reduced-motion:reduce)');
+ let t0=null;
+ const tick=t=>{if(t0===null)t0=t;const ph=((t-t0)/3200)%1;const xm=-62+124*ph;mag.setAttribute('cx',xm);fld.setAttribute('cx',xm);requestAnimationFrame(tick)};
+ if(still.matches){mag.setAttribute('cx',-10);fld.setAttribute('cx',-10)}else requestAnimationFrame(tick);
+ update();
+}
+</script>
+</body>
+</html>

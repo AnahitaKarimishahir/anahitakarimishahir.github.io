@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anahita Karimishahir</title>
+<meta name="claude:search" content="A personal research portfolio for an undergraduate physics student. An oscilloscope draws the student's portrait on its screen, and its cable leads down to a lab bench where four detailed working 3D models introduce the projects while the page scrolls; below are a short bio, a data story, project cards, posters, coursework and contact. White page with copper accents; an interactive academic portfolio or personal website.">
+<meta name="description" content="Physics student at St. Lawrence University who builds experiments, models them in Python, and is heading toward mechanical engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="3d/scene.css"><link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header id="top"><div class="in">
+ <b>Anahita Karimishahir</b>
+ <nav aria-label="Sections"><a href="#research">Research</a><a href="#talks">Talks</a><a href="#coursework">Coursework</a><a href="#beyond">Beyond the lab</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+
+<main>
+<div class="ride" id="hello">
+ <div class="stage" id="stage">
+  <canvas id="gl" role="img" aria-label="An oscilloscope shows a portrait of Anahita on its screen, and its copper cable leads to a lab bench with four small working experiments"></canvas>
+  <a class="tag" href="projects/goldilocks.html" tabindex="-1" aria-hidden="true">Goldilocks Coil</a>
+  <a class="tag" href="projects/graphite.html" tabindex="-1" aria-hidden="true">Graphite</a>
+  <a class="tag" href="projects/torque.html" tabindex="-1" aria-hidden="true">Torque</a>
+  <a class="tag" href="projects/gelatin.html" tabindex="-1" aria-hidden="true">Gelatin</a>
+  <p class="rail" id="rail" aria-hidden="true">Drag to look around</p>
+  <div class="scrollcue" id="cue" aria-hidden="true">Scroll<i></i></div>
+ </div>
+ <div class="beats">
+  <section class="beat"><div class="card3"><div>
+   <h1>Hi, I'm Anahita.</h1>
+   <p>I build experiments, model them in Python, and look for the place where the two disagree.</p>
+   <p class="small">Physics · St. Lawrence University · Class of 2028</p>
+   <div class="links">
+    <a class="pill solid" href="#research">See my research</a>
+    <a class="pill" href="docs/cv.pdf">CV</a>
+    <a class="pill" href="mailto:akari24@stlawu.edu">Email</a>
+    <a class="pill" href="https://www.linkedin.com/in/a-karimishahir">LinkedIn</a>
+   </div>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Follow the wire</h2>
+   <p>Move a magnet past a coil and a current runs down the wire. Making that visible is how my research began.</p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>The Goldilocks Coil</h2>
+   <p>A small wind turbine that shows why a bigger coil doesn't always make more voltage.</p>
+   <p><a href="projects/goldilocks.html">Build it piece by piece</a></p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Levitating graphite</h2>
+   <p>A floating flake that ignored my laser and turned into an airflow sensor.</p>
+   <p><a href="projects/graphite.html">Turn up the wind</a></p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Torque, three ways</h2>
+   <p>One spinning disk, three sensors, and one I shouldn't have trusted.</p>
+   <p><a href="projects/torque.html">Drop the weight</a></p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Gelatin and light</h2>
+   <p>Watching molecules knit into a net with nothing but a laser.</p>
+   <p><a href="projects/gelatin.html">Look inside</a></p>
+  </div></div></section>
+  <section class="beat"><div class="card3"><div>
+   <h2>Pick an experiment</h2>
+   <p class="links3"><a href="projects/goldilocks.html">The Goldilocks Coil</a><a href="projects/graphite.html">Levitating graphite</a><a href="projects/torque.html">Torque, three ways</a><a href="projects/gelatin.html">Gelatin and light</a></p>
+  </div></div></section>
+ </div>
+</div>
+
+<section id="about" aria-label="About me"><div class="in about">
+ <div><p class="meta">About me</p><p>I move between the machine shop, the optics table and Python, and I'm most interested in the moment a model and a measurement disagree. Next, I want to bring that into mechanical engineering, using AI to help engineers set up simulations and check them against reality.</p></div>
+</div></section>
+
+<section id="story" aria-label="How I work">
+ <div class="pin"><div class="in story">
+  <div>
+   <div class="steps">
+    <div class="step on"><p class="meta">How I work</p><h2>First, I <em>measure</em>.</h2><p>Five hand-wound coils, one magnet, an oscilloscope. In my summer research, the signal peaked at about 1.0 V when the coil matched the magnet's 14 mm radius.</p></div>
+    <div class="step"><p class="meta">How I work</p><h2>Then I <em>model</em>.</h2><p>My first Python model assumed a uniform magnetic field. It predicted that a bigger coil would always give a bigger voltage.</p></div>
+    <div class="step"><p class="meta">How I work</p><h2>Then I <em>check</em>.</h2><p>Past 14 mm, the data fall while the model climbs. Chasing that gap led me to the magnet's return flux, which cancels inside larger coils. Testing every model against the bench is the habit I want to bring to engineering.</p></div>
+   </div>
+   <div class="ticks" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+  <svg id="plot" viewBox="0 0 600 430" role="img" aria-label="Peak voltage versus coil radius: measured points, my first model, and the gap between them">
+   <defs>
+    <clipPath id="cM"><rect id="cMr" x="0" y="0" height="430" width="0"/></clipPath>
+   </defs>
+   <g id="axes" font-size="13" fill="currentColor" fill-opacity=".55"></g>
+   <polygon id="gap" fill="var(--cu)" fill-opacity="0"/>
+   <polyline id="model" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 5" clip-path="url(#cM)"/>
+   <g id="pts"></g>
+   <g font-size="14" fill="currentColor">
+    <text id="lMeas" opacity="0">measured</text>
+    <text id="lModel" opacity="0" fill-opacity=".7">first model</text>
+    <text id="lRev" opacity="0" fill="var(--cu)">the gap</text>
+   </g>
+  </svg>
+ </div></div>
+</section>
+
+<section id="bench"><div class="in">
+ <p class="meta">Explore</p>
+ <h2>Pick an instrument.</h2>
+ <div class="bench">
+  <a class="inst" href="#research" id="iScope">
+   <svg viewBox="0 0 160 120" aria-hidden="true">
+    <rect class="ln" x="8" y="16" width="144" height="92" rx="7"/>
+    <rect class="ln" x="18" y="26" width="94" height="66" rx="3"/>
+    <path class="ln thin" d="M18 59H112M65 26V92M41.5 26V92M88.5 26V92M18 42.5H112M18 75.5H112"/>
+    <polyline class="ln acc" id="trace" points=""/>
+    <circle class="ln" cx="132" cy="42" r="8"/><circle class="ln" cx="132" cy="72" r="8"/>
+    <path class="ln" d="M132 34v5M132 64v5"/>
+   </svg>
+   <b>Research</b><span>Four projects you can build and test in 3D</span>
+  </a>
+  <a class="inst" href="#talks" id="iPrism">
+   <svg viewBox="0 0 160 120" aria-hidden="true">
+    <path class="ln" d="M80 22 112 92H48Z"/>
+    <path class="ln" d="M6 74 70 60"/>
+    <g id="rays" stroke-width="1.6" stroke-linecap="round">
+     <path d="M94 58 154 34" stroke="#b8323a"/><path d="M94 60 154 46" stroke="#d47a2a"/><path d="M95 62 154 58" stroke="#c9a92b"/><path d="M95 64 154 70" stroke="#3e8d5a"/><path d="M96 66 154 82" stroke="#3a5f9a"/><path d="M96 68 154 94" stroke="#6b4a9a"/>
+    </g>
+   </svg>
+   <b>Posters and talks</b><span>Four posters and a symposium talk</span>
+  </a>
+  <a class="inst" href="#coursework" id="iPend">
+   <svg viewBox="0 0 160 120" aria-hidden="true">
+    <path class="ln" d="M36 14H124"/><path class="ln thin" d="M44 14l-6-6M56 14l-6-6M68 14l-6-6M92 14l-6-6M104 14l-6-6M116 14l-6-6"/>
+    <path class="ln thin" d="M50 90A80 80 0 0 0 110 90" stroke-dasharray="2 4"/>
+    <g id="bob"><path class="ln" d="M80 14V87"/><circle class="ln acc" cx="80" cy="96" r="9"/></g>
+    <circle cx="80" cy="14" r="2.5" fill="currentColor"/>
+   </svg>
+   <b>Coursework</b><span>Physics, math, electronics, statistics</span>
+  </a>
+  <a class="inst" href="#beyond" id="iComp">
+   <svg viewBox="0 0 160 120" aria-hidden="true">
+    <circle class="ln" cx="80" cy="62" r="44"/><circle class="ln thin" cx="80" cy="62" r="36"/>
+    <g class="ln thin" id="ticks"></g>
+    <g id="needle"><path d="M80 32 86 62H74Z" fill="var(--cu)"/><path d="M80 92 86 62H74Z" fill="currentColor" fill-opacity=".35"/><circle cx="80" cy="62" r="3" fill="var(--bg)" stroke="currentColor"/></g>
+   </svg>
+   <b>Beyond the lab</b><span>AI in career coaching, leadership, teaching</span>
+  </a>
+ </div>
+</div></section>
+
+<section id="research"><div class="in">
+ <div class="cards-head"><p class="meta">Research and lab projects</p><h2>What I've built and measured.</h2></div>
+ <div class="works">
+ <article class="work">
+  <figure><img src="img/coil-apparatus.jpg" alt="The wind-turbine apparatus with a rotating platform above a pickup coil" width="750" height="562" loading="lazy"></figure>
+  <div>
+   <p class="idx"><i></i>Summer Research Fellowship · 2025 · Dr. Munir Pirbhai</p>
+   <h3>The Goldilocks Coil</h3>
+   <p class="lead">A small wind-turbine generator I built to make Faraday's law visible, and the discovery that a bigger pickup coil doesn't always mean more voltage.</p>
+   <a class="go" href="projects/goldilocks.html" aria-label="Open the project: The Goldilocks Coil">Open the project</a>
+  </div>
+ </article>
+
+ <article class="work">
+  <figure><img src="img/graphite-magnets.jpg" alt="A graphite square levitating over an array of block magnets" width="544" height="371" loading="lazy"></figure>
+  <div>
+   <p class="idx"><i></i>Instrumentation Lab · Fall 2025 · Dr. Munir Pirbhai</p>
+   <h3>Levitating graphite as an airflow sensor</h3>
+   <p class="lead">An AI-written experiment plan that failed at the bench, and the airflow sensor I redesigned it into. The flake's motion grew with airspeed up to 1.5 m/s, then dropped sharply.</p>
+   <a class="go" href="projects/graphite.html" aria-label="Open the project: Levitating graphite as an airflow sensor">Open the project</a>
+  </div>
+ </article>
+
+ <article class="work">
+  <figure><img src="img/torque-apparatus.jpg" alt="Disk-and-pulley apparatus with hanging weights" width="731" height="975" loading="lazy"></figure>
+  <div>
+   <p class="idx"><i></i>Instrumentation Lab · Fall 2025 · Dr. Munir Pirbhai</p>
+   <h3>Measuring torque three ways</h3>
+   <p class="lead">Video, an ultrasonic sensor and a phone gyroscope, measuring the same setup. Two confirmed τ&nbsp;=&nbsp;Iα (R²&nbsp;0.999 and 0.935); the third was too noisy to trust.</p>
+   <a class="go" href="projects/torque.html" aria-label="Open the project: Measuring torque three ways">Open the project</a>
+  </div>
+ </article>
+
+ <article class="work">
+  <figure><img src="img/gel-setup.jpg" alt="Red laser beam passing through optics toward a sample" width="509" height="382" loading="lazy"></figure>
+  <div>
+   <p class="idx"><i></i>Modern Physics II · Spring 2025 · Team of three</p>
+   <h3>Watching gelatin set with laser light</h3>
+   <p class="lead">Scattered laser light tracked gelatin turning into a gel and followed the Avrami model, pointing to a cheap test sample for OCT eye scanners.</p>
+   <a class="go" href="projects/gelatin.html" aria-label="Open the project: Watching gelatin set with laser light">Open the project</a>
+  </div>
+ </article>
+
+ </div>
+</div></section>
+
+<div class="after"><div class="in">
+  <section class="blk two" id="talks">
+   <div>
+    <p class="meta">Posters and talks</p>
+    <h2>Shared with an audience.</h2>
+    <ul class="list">
+     <li><time>Fall 2025</time><span>Exploring airflow-induced oscillations of levitated graphite for flow sensing</span></li>
+     <li><time>Fall 2025</time><span>Does angular acceleration really depend linearly on torque?</span></li>
+     <li><time>Summer 2025</time><span>Bringing electricity to life: a hands-on exploration of electromagnetic induction</span></li>
+     <li><time>Spring 2025</time><span>Intensity of light scattering in NaCl gel solution (team poster)</span></li>
+     <li><time>Spring 2025</time><span>Microwave double-slit interference (group talk, first-year symposium)</span></li>
+    </ul>
+   </div>
+   <div>
+    <p class="meta">Honors and roles</p>
+    <h2>Along the way.</h2>
+    <ul class="plain">
+     <li>Dean's List, three semesters</li>
+     <li>Summer Research Fellow, 2025</li>
+     <li>President, Pi Mu Epsilon</li>
+     <li>Physics teaching assistant</li>
+     <li>NCAA women's rowing</li>
+     <li>Persian, English, German (C1)</li>
+    </ul>
+   </div>
+  </section>
+
+  <section class="blk" id="coursework">
+   <p class="meta">Coursework</p>
+   <h2>The foundations.</h2>
+   <div class="cw">
+    <div><b>Physics</b>Modern Physics I &amp; II with labs, Classical Mechanics, Mathematical Methods, Instrumentation Lab, Electronics Lab, Electricity &amp; Magnetism. Quantum Mechanics next.</div>
+    <div><b>Mathematics</b>Multivariable Calculus, Vector Calculus, Differential Equations, Linear Algebra.</div>
+    <div><b>Computing and data</b>Intro to Computer Programming, Applied Statistics. Foundations of Data Science next.</div>
+   </div>
+   <details><summary>Electronics Lab: 11 labs</summary>
+    <ul>
+     <li>Source resistance of a solar panel</li><li>Light-sensitive voltage dividers</li><li>Capacitor energy storage</li><li>Full-wave rectifier and filtering</li><li>BJT relay switch and flyback diode</li><li>Op-amp buffer: 2.50 V restored to 5.11 V under load</li><li>RC filters at 10 Hz and 10 kHz</li><li>Comparator decision logic</li><li>Shunt current sensing</li><li>Power MOSFETs and gate drivers</li><li>LC ringing and snubbers</li>
+    </ul>
+   </details>
+   <details><summary>Modern Physics labs</summary>
+    <ul>
+     <li>Electron charge-to-mass ratio</li><li>Standing waves in coaxial cable</li><li>Microwave double slit: c within about 2%</li><li>Spectroscopy and quantum dots</li><li>Laser interference</li><li>FFT vibration analysis</li>
+    </ul>
+   </details>
+   <details><summary>Statistics projects (Dr. Robin Lock)</summary>
+    <ul>
+     <li>Penguin body mass regression, R² 0.34 → 0.62 · <a href="docs/stats/penguin-regression.pdf">PDF</a></li>
+     <li>Bootstrap vs. t intervals · <a href="docs/stats/bootstrap-inference.pdf">PDF</a> · <a href="docs/stats/statkey-review.pdf">StatKey review</a></li>
+     <li>Occupational earnings and gender · <a href="docs/stats/occupational-earnings.pdf">PDF</a></li>
+     <li>Bechdel test pass rates · <a href="docs/stats/bechdel.pdf">PDF</a></li>
+    </ul>
+   </details>
+  </section>
+
+  <section class="blk" id="beyond">
+   <p class="meta">Beyond the lab</p>
+   <h2>Where else I show up.</h2>
+   <div class="beyond">
+    <div><b>AI in career coaching</b>On the Center for Career Excellence's AI implementation group, I tested 10 prompts across three platforms and helped turn the results into resources students use.</div>
+    <div><b>Student leadership</b>I co-coordinated training for 81 student leaders before first-year orientation and designed the group rotation.</div>
+    <div><b>Teaching</b>As a physics TA, I give weekly feedback to 20 students and look for the misconceptions behind their mistakes.</div>
+   </div>
+   <p class="meta" style="margin-top:28px">Tools: Python (NumPy, SciPy, Matplotlib), MATLAB, JMP, Autodesk Fusion, Arduino, Tracker, oscilloscopes, lasers and spectrometers.</p>
+  </section>
+
+</div></div>
+
+<footer id="contact"><div class="in">
+   <p class="meta">Contact</p>
+   <h2>Applying to summer 2027 research programs.</h2>
+   <p>I'd love to hear about projects in physics, mechanical engineering or computational modeling.</p>
+   <div class="links">
+    <a class="pill solid" href="mailto:akari24@stlawu.edu">akari24@stlawu.edu</a>
+    <a class="pill" href="https://www.linkedin.com/in/a-karimishahir">LinkedIn</a>
+    <a class="pill" href="docs/cv.pdf">CV (PDF)</a>
+   </div>
+</div></footer>
+</main>
+
+<script src="3d/vendor/three.min.js"></script>
+<script src="3d/kit.js"></script>
+<script src="3d/models.js"></script>
+<script src="3d/portrait.js"></script>
+<script src="3d/opening.js"></script>
+<script src="3d/home.js"></script>
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=id=>document.getElementById(id);
+const hdr=$('top'),cue=$('cue');
+const clamp=v=>Math.max(0,Math.min(1,v));
+
+/* scroll story */
+const story=$('story'),steps=[...document.querySelectorAll('.step')],ticks=[...document.querySelectorAll('.ticks b')];
+const rs=[3.5,7,14,28,42],meas=[416,768,1000,860,688],first=[91.37,263.26,620.8,1085.77,1207.77];
+const X=v=>70+v/45*500,Y=v=>380-v/1300*350;
+{
+ const ax=$('axes'),ns='http://www.w3.org/2000/svg';
+ const mk=(t,a,txt)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;ax.append(e)};
+ for(let v=0;v<=1200;v+=400){mk('line',{x1:70,x2:570,y1:Y(v),y2:Y(v),stroke:'currentColor','stroke-opacity':.12});mk('text',{x:60,y:Y(v)+4,'text-anchor':'end'},v)}
+ for(let v=0;v<=40;v+=10)mk('text',{x:X(v),y:402,'text-anchor':'middle'},v);
+ mk('text',{x:320,y:424,'text-anchor':'middle'},'Coil radius (mm)');mk('text',{x:70,y:16},'Peak voltage (mV)');
+ $('model').setAttribute('points',rs.map((r,i)=>X(r)+','+Y(first[i])).join(' '));
+ $('gap').setAttribute('points',[[14,1000],[28,860],[42,688],[42,1207.77],[28,1085.77],[14,620.8]].map(([r,v])=>X(r)+','+Y(v)).join(' '));
+ const g=$('pts');rs.forEach((r,i)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',X(r));c.setAttribute('cy',Y(meas[i]));c.setAttribute('r',7);c.setAttribute('fill','var(--cu)');c.style.transition='opacity .4s, transform .4s';c.style.transformBox='fill-box';c.style.transformOrigin='center';g.append(c)});
+ const place=(id,x,y)=>{$(id).setAttribute('x',x);$(id).setAttribute('y',y)};
+ place('lMeas',X(14)+14,Y(1000)-12);place('lModel',X(42)-90,Y(1207.77)-14);place('lRev',X(33),Y(975));
+}
+const dots=[...$('pts').children];
+const tell=()=>{
+ const b=story.getBoundingClientRect();const p=clamp(-b.top/(b.height-innerHeight));
+ const st=Math.min(2,Math.floor(p*3)),lp=clamp(p*3-st);
+ steps.forEach((s,i)=>s.classList.toggle('on',i===st));
+ ticks.forEach((tk,i)=>tk.style.transform=`scaleX(${i<st?1:i===st?lp:0})`);
+ const p1=clamp(p*3*1.4),p2=clamp((p-1/3)*3*1.3),p3=clamp((p-2/3)*3*1.3);
+ dots.forEach((d,i)=>{const on=p1>i/5;d.style.opacity=on?1:0;d.style.transform=on?'scale(1)':'scale(.3)'});
+ $('lMeas').setAttribute('opacity',p1>.9?1:0);
+ $('cMr').setAttribute('width',70+500*p2);
+ $('lModel').setAttribute('opacity',p2>.95?1:0);
+ $('gap').setAttribute('fill-opacity',(Math.min(.2,p3*.4)).toFixed(3));
+ $('lRev').setAttribute('opacity',p3>.5?1:0);
+};
+
+/* instruments */
+{
+ const ns='http://www.w3.org/2000/svg';
+ const tr=$('trace');let ph=0,hov=false;
+ const scope=$('iScope');
+ for(const [ev,v] of [['pointerenter',true],['pointerleave',false],['focus',true],['blur',false]])scope.addEventListener(ev,()=>hov=v);
+ const wave=()=>{const pts=[];for(let x=0;x<=94;x+=1.5){let y;if(hov){const m=((x+ph*8)%47+47)%47;y=(Math.exp(-((m-21)**2)/10)-Math.exp(-((m-27)**2)/10))*24}else y=Math.sin(x/94*4*Math.PI+ph)*16;pts.push((18+x).toFixed(1)+','+(59-y).toFixed(1))}tr.setAttribute('points',pts.join(' '))};
+ wave();
+ const tk=$('ticks');for(let a=0;a<360;a+=30){const r=a*Math.PI/180,p=document.createElementNS(ns,'path');p.setAttribute('d',`M${(80+Math.sin(r)*36).toFixed(1)} ${(62-Math.cos(r)*36).toFixed(1)}L${(80+Math.sin(r)*42).toFixed(1)} ${(62-Math.cos(r)*42).toFixed(1)}`);tk.append(p)}
+ const needle=$('needle'),comp=$('iComp').querySelector('svg');let ang=0,tgt=0;
+ addEventListener('pointermove',e=>{const b=comp.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const sc=b.width/160;tgt=Math.atan2(e.clientX-(b.left+80*sc),-(e.clientY-(b.top+62*sc)))*180/Math.PI});
+ const bob=$('bob'),pend=$('iPend');let amp=5,cur=5;
+ for(const [ev,v] of [['pointerenter',22],['pointerleave',5],['focus',22],['blur',5]])pend.addEventListener(ev,()=>amp=v);
+ const rays=$('rays'),prism=$('iPrism');rays.style.transition='opacity .5s';rays.style.opacity=.55;
+ for(const [ev,v] of [['pointerenter',1],['pointerleave',.55],['focus',1],['blur',.55]])prism.addEventListener(ev,()=>rays.style.opacity=v);
+ let vis=false;const bo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});bo.observe($('bench'));
+ const anim=ts=>{
+  if(vis&&!still){
+   ph+=.05;wave();
+   const d=((tgt-ang+540)%360)-180;ang+=d*.08;needle.setAttribute('transform',`rotate(${ang.toFixed(2)} 80 62)`);
+   cur+=(amp-cur)*.05;bob.setAttribute('transform',`rotate(${(Math.sin(ts/520)*cur).toFixed(2)} 80 14)`);
+  }
+  requestAnimationFrame(anim);
+ };
+ requestAnimationFrame(anim);
+}
+
+let ticking=false;
+const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;hdr.classList.toggle('solid',scrollY>40);tell();cue.style.opacity=scrollY>80?0:1})};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+tell();hdr.classList.toggle('solid',scrollY>40);
+}
+</script>
+</body>
+</html>
